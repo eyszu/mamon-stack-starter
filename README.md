@@ -1,4 +1,4 @@
-# MaMon-Stack Starter
+# Mamon-Stack Starter
 
 MariaDB, [Mortred](https://github.com/eyszu/mortred), [Nunjucks](https://github.com/mozilla/nunjucks) Stack
 
@@ -17,3 +17,18 @@ The verification link is saved in `users.verification_link` and printed in the t
 
 Before production: send real mail (`src/mail.js`), add a "resend link" route, use HTTPS
 behind nginx with `trustProxy: 'loopback'`, and remove `NODE_ENV=development`.
+
+
+### Quick Docs
+
+- Registering, including a repeat with the same email, which shows the same message
+- Login blocked with 403 before verification, and working after opening the verification link
+- Creating a post, viewing it and seeing it on the home page
+- Logout, and a 403 for a logout request with no matching origin
+- `blog` created as Aria, and the user marked verified with the link still saved
+
+Didn't test:
+
+- Expired or reused links, wrong passwords or the rate limit
+- Whether the old session cookie stops working after logout
+- Production setup with HTTPS and nginx
